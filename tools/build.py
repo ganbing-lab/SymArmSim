@@ -149,6 +149,15 @@ def model():
     S = np.array([[0.,0.,-1.],[1.,0.,0.],[0.,-1.,0.]])
     assert np.isclose(np.linalg.det(S),1) and np.allclose(abs(a1 @ S), [0,0,1])
     axes[1] = np.array([-1.,0.,0.])
+    # User calibration: these three logical positive directions were reversed.
+    # Negate the exported joint axes, not the recorded angle values, so Arm's
+    # state/action radians remain directly usable during replay.
+    axis_signs = json.loads((ROOT/'sim_defaults.json').read_text(encoding='utf8'))['Link0'].get('joint_axis_signs', {})
+    for joint_name, sign in axis_signs.items():
+        jid = int(joint_name[1:])
+        if jid not in range(1, 7) or sign not in (-1, 1):
+            raise ValueError(f'Invalid joint axis sign: {joint_name}={sign}')
+        axes[jid] *= sign
     def local(t,i):
         origin = jaw_origin if i==7 else origins[i]
         return (t-origin)@(clock if i>=6 else np.eye(3))@S

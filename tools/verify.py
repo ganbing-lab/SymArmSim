@@ -67,21 +67,25 @@ def main():
     moving=visual(7,'moving')
     motor=visual(6,'motor')
     wrist=np.fromstring(joints[5].find('axis').get('xyz'),sep=' ')
-    assert abs(wrist@axis)<1e-6
+    grip_axis=np.fromstring(joints[6].find('axis').get('xyz'),sep=' ')
+    grip_offset=np.fromstring(joints[6].find('origin').get('xyz'),sep=' ')*1000
+    assert abs(wrist@grip_axis)<1e-6
     # Extract the two finger tips (not the fork or servo mount) in wrist coordinates.
-    up=np.cross(wrist,-axis)
+    up=np.cross(wrist,-grip_axis)
     prev=-np.inf
     cfg=json.loads((ROOT/'gripper.json').read_text(encoding='utf8'))
     assert not overlap(fixed,motor)
     for q in np.linspace(0,cfg['preview_travel_deg'],61):
-        m=moving@Rotation.from_rotvec(axis*np.deg2rad(q)).as_matrix().T+offset
+        m=moving@Rotation.from_rotvec(grip_axis*np.deg2rad(q)).as_matrix().T+grip_offset
         hits=overlap(fixed,m),overlap(motor,m)
-        tip=fixed.reshape(-1,3);tip=tip[tip@wrist>90]
-        end=m[(moving@wrist).min(1)>67].reshape(-1,3)
-        gap=(end@up).min()-(tip@up).max()
+        fixed_tip = (fixed@wrist).min(1) < -90
+        moving_tip = (moving@wrist).min(1) < -67
+        tip=fixed[fixed_tip].reshape(-1,3)
+        end=m[moving_tip].reshape(-1,3)
+        gap=(tip@up).min()-(end@up).max()
         if q % 5 == 0: print(f'{q:4.1f} deg: tip projection {gap:.3f} mm, intersecting pairs: {int(hits[0])}, {int(hits[1])}')
         assert hits==(0,0), (q,hits)
-        assert gap>prev
+        assert gap > prev
         prev=gap
 
 if __name__=='__main__': main()

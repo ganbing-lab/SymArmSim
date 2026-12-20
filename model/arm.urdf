@@ -81,7 +81,7 @@
     <parent link="Link0" />
     <child link="Link1" />
     <origin xyz="-2.842170943e-17 -1.421085472e-17 -0.034" />
-    <axis xyz="0 0 1" />
+    <axis xyz="0 0 -1" />
   </joint>
   <link name="Link2">
     <visual>
@@ -302,7 +302,7 @@
     <parent link="Link4" />
     <child link="Link5" />
     <origin xyz="0.05213176325 0.01470637745 -0.02034512738" />
-    <axis xyz="-0.003987866395 -0.0579907553 -0.9983091551" />
+    <axis xyz="0.003987866395 0.0579907553 0.9983091551" />
   </joint>
   <link name="gripper_fixed">
     <visual>
@@ -337,7 +337,7 @@
     <parent link="Link5" />
     <child link="gripper_fixed" />
     <origin xyz="0.08099623844 -0.004477422288 0.01871829666" />
-    <axis xyz="0.9976438839 -0.06860525437 -1.157086957e-15" />
+    <axis xyz="-0.9976438839 0.06860525437 1.157086957e-15" />
   </joint>
   <link name="gripper_moving">
     <visual>

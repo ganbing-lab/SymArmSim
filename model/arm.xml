@@ -74,7 +74,7 @@
       <geom class="envelope" name="Link0_1" mesh="Link0_1" material="Link0" mass="0.13599107911" />
       <geom class="envelope" name="Link0_2" mesh="Link0_2" material="Link0" mass="0.0118502151265" />
       <body name="Link1" pos="-2.842170943e-17 -1.421085472e-17 -0.034" gravcomp="1">
-        <joint name="J1" type="hinge" axis="0 0 1" range="-3.14159265 3.14159265" armature="0.014" />
+        <joint name="J1" type="hinge" axis="0 0 -1" range="-3.14159265 3.14159265" armature="0.014" />
         <geom class="envelope" name="Link1_0" mesh="Link1_0" material="Link1" mass="0.0291150803343" />
         <geom class="envelope" name="Link1_1" mesh="Link1_1" material="Link1" mass="0.0290579474062" />
         <geom class="envelope" name="Link1_2" mesh="Link1_2" material="Link1" mass="0.0950403744491" />
@@ -110,13 +110,13 @@
               <geom class="envelope" name="Link4_1" mesh="Link4_1" material="Link4" mass="0.000224354109952" />
               <geom class="envelope" name="Link4_2" mesh="Link4_2" material="Link4" mass="0.0345515215472" />
               <body name="Link5" pos="0.05213176325 0.01470637745 -0.02034512738" gravcomp="1">
-                <joint name="J5" type="hinge" axis="-0.003987866395 -0.0579907553 -0.9983091551" range="-3.14159265 3.14159265" armature="0.001" />
+                <joint name="J5" type="hinge" axis="0.003987866395 0.0579907553 0.9983091551" range="-3.14159265 3.14159265" armature="0.001" />
                 <geom class="envelope" name="Link5_0" mesh="Link5_0" material="Link5" mass="0.0306197339985" />
                 <geom class="envelope" name="Link5_1" mesh="Link5_1" material="Link5" mass="0.0596949391461" />
                 <geom class="envelope" name="Link5_2" mesh="Link5_2" material="Link5" mass="0.0298426641448" />
                 <geom class="envelope" name="Link5_3" mesh="Link5_3" material="Link5" mass="0.0298426627106" />
                 <body name="gripper_fixed" pos="0.08099623844 -0.004477422288 0.01871829666" gravcomp="1">
-                  <joint name="J6" type="hinge" axis="0.9976438839 -0.06860525437 -1.157086957e-15" range="-3.14159265 3.14159265" armature="0.0005" />
+                  <joint name="J6" type="hinge" axis="-0.9976438839 0.06860525437 1.157086957e-15" range="-3.14159265 3.14159265" armature="0.0005" />
                   <geom class="envelope" name="gripper_fixed_0" mesh="gripper_fixed_0" material="gripper_fixed" mass="0.0607178308303" />
                   <geom class="envelope" name="gripper_fixed_1" mesh="gripper_fixed_1" material="gripper_fixed" mass="0.0258912790762" />
                   <geom class="envelope" name="gripper_fixed_2" mesh="gripper_fixed_2" material="gripper_fixed" mass="0.0233908900936" />

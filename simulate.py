@@ -28,8 +28,8 @@ def check(m, d):
     assert np.all(m.body_inertia[1:] > 0)
     assert d.ncon == 0
     home = d.qpos.copy()
-    # Left shoulder: J1 is yaw; J6=0 is the calibrated former -90 degree pose.
-    np.testing.assert_allclose(d.xaxis[m.joint('J1').id], [0,0,1], atol=1e-10)
+    # Left shoulder: J1 is yaw; J1/J5/J6 use the corrected negative axes.
+    np.testing.assert_allclose(d.xaxis[m.joint('J1').id], [0,0,-1], atol=1e-10)
     np.testing.assert_allclose([d.joint('J6').qpos[0], d.actuator('J6').ctrl[0]], [0,0])
     shoulder = d.body('Link0').xpos
     wrist = d.body('gripper_fixed').xpos
