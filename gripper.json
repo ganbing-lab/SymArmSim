@@ -1,0 +1,8 @@
+{
+  "wrist_standoff_mm": 7.5,
+  "clocking_deg": -90,
+  "servo_pivot_mm": [24.4, 28, 55.2],
+  "closed_pitch_deg": 17.0,
+  "preview_open_deg": 24,
+  "preview_travel_deg": 60
+}

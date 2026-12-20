@@ -1,0 +1,7 @@
+* text=auto
+*.cmd text eol=crlf
+*.stl binary
+*.npz binary
+*.png binary
+*.step -text -diff
+Arm-Sim.html -diff

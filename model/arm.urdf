@@ -1,0 +1,372 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="orca_left_arm">
+  <material name="frame">
+    <color rgba="0.7215686275 0.7843137255 0.8352941176 1" />
+  </material>
+  <material name="motor">
+    <color rgba="0.2196078431 0.2862745098 0.3333333333 1" />
+  </material>
+  <material name="tube">
+    <color rgba="0.1490196078 0.2274509804 0.2784313725 1" />
+  </material>
+  <material name="fixed">
+    <color rgba="0.937254902 0.5960784314 0.2352941176 1" />
+  </material>
+  <material name="moving">
+    <color rgba="0.1333333333 0.6470588235 0.6039215686 1" />
+  </material>
+  <link name="Link0">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/Link0_frame.stl" />
+      </geometry>
+      <material name="frame" />
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/Link0_motor.stl" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link0_0.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link0_1.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link0_2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link1">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/Link1_frame.stl" />
+      </geometry>
+      <material name="frame" />
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link1_0.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link1_1.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link1_2.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link1_3.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link1_4.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J1" type="continuous">
+    <parent link="Link0" />
+    <child link="Link1" />
+    <origin xyz="-2.842170943e-17 -1.421085472e-17 -0.034" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="Link2">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/Link2_frame.stl" />
+      </geometry>
+      <material name="frame" />
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/Link2_tube.stl" />
+      </geometry>
+      <material name="tube" />
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/Link2_motor.stl" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link2_0.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link2_1.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link2_2.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link2_3.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link2_4.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link2_5.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link2_6.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link2_7.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link2_8.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link2_9.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link2_10.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J2" type="continuous">
+    <parent link="Link1" />
+    <child link="Link2" />
+    <origin xyz="0.03048064073 0.1502629047 0.034" />
+    <axis xyz="0.9976438839 -0.06860525437 -1.164421954e-15" />
+  </joint>
+  <link name="Link3">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/Link3_frame.stl" />
+      </geometry>
+      <material name="frame" />
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/Link3_tube.stl" />
+      </geometry>
+      <material name="tube" />
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/Link3_motor.stl" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link3_0.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link3_1.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link3_2.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link3_3.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link3_4.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link3_5.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link3_6.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link3_7.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link3_8.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J3" type="continuous">
+    <parent link="Link2" />
+    <child link="Link3" />
+    <origin xyz="0.07451397538 0.2452557805 0.00438769919" />
+    <axis xyz="0.003987866395 0.0579907553 0.9983091551" />
+  </joint>
+  <link name="Link4">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/Link4_frame.stl" />
+      </geometry>
+      <material name="frame" />
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link4_0.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link4_1.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link4_2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J4" type="continuous">
+    <parent link="Link3" />
+    <child link="Link4" />
+    <origin xyz="0.2137327582 -0.03474076281 -0.01826858376" />
+    <axis xyz="-0.06848925353 -0.9959570229 0.05812771093" />
+  </joint>
+  <link name="Link5">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/Link5_frame.stl" />
+      </geometry>
+      <material name="frame" />
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/Link5_motor.stl" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link5_0.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link5_1.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link5_2.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/Link5_3.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J5" type="continuous">
+    <parent link="Link4" />
+    <child link="Link5" />
+    <origin xyz="0.05213176325 0.01470637745 -0.02034512738" />
+    <axis xyz="-0.003987866395 -0.0579907553 -0.9983091551" />
+  </joint>
+  <link name="gripper_fixed">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/gripper_fixed_fixed.stl" />
+      </geometry>
+      <material name="fixed" />
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/gripper_fixed_motor.stl" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/gripper_fixed_0.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/gripper_fixed_1.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/gripper_fixed_2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J6" type="continuous">
+    <parent link="Link5" />
+    <child link="gripper_fixed" />
+    <origin xyz="0.08099623844 -0.004477422288 0.01871829666" />
+    <axis xyz="0.9976438839 -0.06860525437 -1.157086957e-15" />
+  </joint>
+  <link name="gripper_moving">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/gripper_moving_moving.stl" />
+      </geometry>
+      <material name="moving" />
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/gripper_moving_0.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/gripper_moving_1.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/gripper_moving_2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="grip" type="revolute">
+    <parent link="gripper_fixed" />
+    <child link="gripper_moving" />
+    <origin xyz="0.03190459722 -0.001028692509 0.0199661831" />
+    <axis xyz="-0.06848925353 -0.9959570229 0.05812771093" />
+    <limit lower="0" upper="1.0471975511965976" effort="0" velocity="1" />
+  </joint>
+</robot>
