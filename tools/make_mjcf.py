@@ -21,6 +21,26 @@ def volume(path):
     return vol
 
 
+def mesh_masses(name, settings, paths):
+    total = settings['mass_kg']
+    if not np.isfinite(total) or total <= 0:
+        raise ValueError(f'{name}: expected positive finite mass_kg')
+    if 'mesh_weights' in settings:
+        weights = settings['mesh_weights']
+        if not isinstance(weights, list) or len(weights) != len(paths) or not all(
+            type(w) in (int, float) and np.isfinite(w) and w > 0 for w in weights
+        ):
+            raise ValueError(f'{name}: expected {len(paths)} positive finite mesh_weights')
+        by_mesh = {f'{name}_{i}': w for i, w in enumerate(weights)}
+        stems = [Path(path).stem for path in paths]
+        if set(stems) != set(by_mesh):
+            raise ValueError(f'{name}: expected unique mesh suffixes 0..{len(paths)-1}')
+        weights = [by_mesh[stem] for stem in stems]
+    else:
+        weights = [volume(MODEL/path) for path in paths]
+    return total * np.asarray(weights, dtype=float) / sum(weights)
+
+
 def build():
     urdf = ET.parse(MODEL/'arm.urdf')
     params = json.loads((ROOT/'sim_defaults.json').read_text(encoding='utf-8-sig'))
@@ -76,10 +96,9 @@ def build():
             sub(contact,'exclude',body1=parent,body2=name)
         bodies[name] = body
         collisions = link.findall('collision')
-        volumes = [volume(MODEL/e.find('geometry/mesh').get('filename')) for e in collisions]
-        masses = settings['mass_kg']*np.array(volumes)/sum(volumes)
-        for e, mass in zip(collisions, masses, strict=True):
-            path = e.find('geometry/mesh').get('filename')
+        paths = [e.find('geometry/mesh').get('filename') for e in collisions]
+        masses = mesh_masses(name, settings, paths)
+        for path, mass in zip(paths, masses, strict=True):
             mesh = Path(path).stem
             sub(asset,'mesh',name=mesh,file=path,inertia='convex')
             sub(body,'geom',{'class':'envelope'},name=mesh,mesh=mesh,material=name,mass=f'{mass:.12g}')

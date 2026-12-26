@@ -1,6 +1,8 @@
 """Launch the native MuJoCo viewer, or run a headless actuator regression."""
 import argparse
+import json
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 import mujoco as mj
 import numpy as np
@@ -16,6 +18,34 @@ def load():
     return m, d
 
 
+def check_mass_properties(m):
+    params = json.loads((ROOT / 'sim_defaults.json').read_text(encoding='utf-8-sig'))
+    xml = ET.parse(ROOT / 'model' / 'arm.xml')
+    masses = {g.get('name'): float(g.get('mass')) for g in xml.findall('.//body/geom')}
+    motors = ['Link0_2', 'Link2_9', 'Link2_10', 'Link3_8',
+              'Link5_2', 'Link5_3', 'gripper_fixed_2']
+    np.testing.assert_allclose([masses[key] for key in motors], .055)
+    np.testing.assert_allclose(m.body_mass.sum(), 1.600)
+    np.testing.assert_allclose(m.body_mass.sum() - m.body('Link0').mass[0], 1.390)
+    for name, settings in params.items():
+        body = m.body(name)
+        np.testing.assert_allclose(body.mass, settings['mass_kg'], err_msg=name)
+        ids = np.flatnonzero(m.geom_bodyid == body.id)
+        parts = [m.geom(i).name for i in ids]
+        kg = np.array([masses[key] for key in parts])
+        if 'mesh_weights' in settings:
+            weights = settings['mesh_weights']
+            expected = [weights[int(key.rsplit('_', 1)[1])] for key in parts]
+            np.testing.assert_allclose(kg, np.array(expected) * settings['mass_kg'] / sum(weights))
+        center = np.average(m.geom_pos[ids], weights=kg, axis=0)
+        assert np.isfinite(body.ipos).all() and np.isfinite(body.iquat).all(), name
+        np.testing.assert_allclose(body.ipos, center, atol=1e-10, err_msg=name)
+        inertia = body.inertia
+        assert np.isfinite(inertia).all() and np.all(inertia > 0), name
+        assert 2 * inertia.max() <= inertia.sum() + 1e-12, name
+    print('Mass: 1.600 kg total, 1.390 kg moving, 7 x 55 g servos; COM and inertia passed')
+
+
 def check(m, d):
     names = ['J1', 'J2', 'J3', 'J4', 'J5', 'J6', 'grip']
     assert m.nq == m.nv == m.nu == len(names)
@@ -25,7 +55,7 @@ def check(m, d):
     assert mesh.sum() == m.nmesh == 41
     assert np.all(m.geom_contype[mesh] != 0) and np.all(m.geom_group[mesh] == 2)
     print(f'Simplified: {m.nmesh} shared meshes, {m.nmeshface} triangles')
-    assert np.all(m.body_inertia[1:] > 0)
+    check_mass_properties(m)
     assert d.ncon == 0
     home = d.qpos.copy()
     # Left shoulder: J1 is yaw; J1/J5/J6 use the corrected negative axes.

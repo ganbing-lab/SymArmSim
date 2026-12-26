@@ -70,61 +70,61 @@
     <light pos=".6 -.4 1.8" dir="-.3 .4 -1" diffuse=".45 .45 .45" />
     <geom name="floor" type="plane" size="0 0 .05" material="floor" />
     <body name="Link0" pos="0 0 0.8">
-      <geom class="envelope" name="Link0_0" mesh="Link0_0" material="Link0" mass="0.012158705763" />
-      <geom class="envelope" name="Link0_1" mesh="Link0_1" material="Link0" mass="0.13599107911" />
-      <geom class="envelope" name="Link0_2" mesh="Link0_2" material="Link0" mass="0.0118502151265" />
+      <geom class="envelope" name="Link0_0" mesh="Link0_0" material="Link0" mass="0.018" />
+      <geom class="envelope" name="Link0_1" mesh="Link0_1" material="Link0" mass="0.137" />
+      <geom class="envelope" name="Link0_2" mesh="Link0_2" material="Link0" mass="0.055" />
       <body name="Link1" pos="-2.842170943e-17 -1.421085472e-17 -0.034" gravcomp="1">
         <joint name="J1" type="hinge" axis="0 0 -1" range="-3.14159265 3.14159265" armature="0.014" />
-        <geom class="envelope" name="Link1_0" mesh="Link1_0" material="Link1" mass="0.0291150803343" />
-        <geom class="envelope" name="Link1_1" mesh="Link1_1" material="Link1" mass="0.0290579474062" />
-        <geom class="envelope" name="Link1_2" mesh="Link1_2" material="Link1" mass="0.0950403744491" />
-        <geom class="envelope" name="Link1_3" mesh="Link1_3" material="Link1" mass="0.0333840152356" />
-        <geom class="envelope" name="Link1_4" mesh="Link1_4" material="Link1" mass="0.0334025825748" />
+        <geom class="envelope" name="Link1_0" mesh="Link1_0" material="Link1" mass="0.081" />
+        <geom class="envelope" name="Link1_1" mesh="Link1_1" material="Link1" mass="0.081" />
+        <geom class="envelope" name="Link1_2" mesh="Link1_2" material="Link1" mass="0.138" />
+        <geom class="envelope" name="Link1_3" mesh="Link1_3" material="Link1" mass="0.09" />
+        <geom class="envelope" name="Link1_4" mesh="Link1_4" material="Link1" mass="0.09" />
         <body name="Link2" pos="0.03048064073 0.1502629047 0.034" gravcomp="1">
           <joint name="J2" type="hinge" axis="0.9976438839 -0.06860525437 -1.164421954e-15" range="-3.14159265 3.14159265" armature="0.012" />
-          <geom class="envelope" name="Link2_0" mesh="Link2_0" material="Link2" mass="0.0121256273226" />
-          <geom class="envelope" name="Link2_1" mesh="Link2_1" material="Link2" mass="0.0121256238933" />
-          <geom class="envelope" name="Link2_2" mesh="Link2_2" material="Link2" mass="0.129246136449" />
-          <geom class="envelope" name="Link2_3" mesh="Link2_3" material="Link2" mass="0.0118383325928" />
-          <geom class="envelope" name="Link2_4" mesh="Link2_4" material="Link2" mass="0.0118383115005" />
-          <geom class="envelope" name="Link2_5" mesh="Link2_5" material="Link2" mass="0.0118383500176" />
-          <geom class="envelope" name="Link2_6" mesh="Link2_6" material="Link2" mass="0.0118383328341" />
-          <geom class="envelope" name="Link2_7" mesh="Link2_7" material="Link2" mass="0.0209804939198" />
-          <geom class="envelope" name="Link2_8" mesh="Link2_8" material="Link2" mass="0.0245329645025" />
-          <geom class="envelope" name="Link2_9" mesh="Link2_9" material="Link2" mass="0.0118179517282" />
-          <geom class="envelope" name="Link2_10" mesh="Link2_10" material="Link2" mass="0.0118178752391" />
+          <geom class="envelope" name="Link2_0" mesh="Link2_0" material="Link2" mass="0.018" />
+          <geom class="envelope" name="Link2_1" mesh="Link2_1" material="Link2" mass="0.018" />
+          <geom class="envelope" name="Link2_2" mesh="Link2_2" material="Link2" mass="0.115" />
+          <geom class="envelope" name="Link2_3" mesh="Link2_3" material="Link2" mass="0.019" />
+          <geom class="envelope" name="Link2_4" mesh="Link2_4" material="Link2" mass="0.019" />
+          <geom class="envelope" name="Link2_5" mesh="Link2_5" material="Link2" mass="0.019" />
+          <geom class="envelope" name="Link2_6" mesh="Link2_6" material="Link2" mass="0.019" />
+          <geom class="envelope" name="Link2_7" mesh="Link2_7" material="Link2" mass="0.034" />
+          <geom class="envelope" name="Link2_8" mesh="Link2_8" material="Link2" mass="0.029" />
+          <geom class="envelope" name="Link2_9" mesh="Link2_9" material="Link2" mass="0.055" />
+          <geom class="envelope" name="Link2_10" mesh="Link2_10" material="Link2" mass="0.055" />
           <body name="Link3" pos="0.07451397538 0.2452557805 0.00438769919" gravcomp="1">
             <joint name="J3" type="hinge" axis="0.003987866395 0.0579907553 0.9983091551" range="-3.14159265 3.14159265" armature="0.004" />
-            <geom class="envelope" name="Link3_0" mesh="Link3_0" material="Link3" mass="0.000287686156365" />
-            <geom class="envelope" name="Link3_1" mesh="Link3_1" material="Link3" mass="0.0166659753952" />
-            <geom class="envelope" name="Link3_2" mesh="Link3_2" material="Link3" mass="0.0222653147257" />
-            <geom class="envelope" name="Link3_3" mesh="Link3_3" material="Link3" mass="0.0162710914955" />
-            <geom class="envelope" name="Link3_4" mesh="Link3_4" material="Link3" mass="0.0162711123939" />
-            <geom class="envelope" name="Link3_5" mesh="Link3_5" material="Link3" mass="0.0162710964438" />
-            <geom class="envelope" name="Link3_6" mesh="Link3_6" material="Link3" mass="0.0162711055847" />
-            <geom class="envelope" name="Link3_7" mesh="Link3_7" material="Link3" mass="0.0294535371208" />
-            <geom class="envelope" name="Link3_8" mesh="Link3_8" material="Link3" mass="0.0162430806841" />
+            <geom class="envelope" name="Link3_0" mesh="Link3_0" material="Link3" mass="0.002" />
+            <geom class="envelope" name="Link3_1" mesh="Link3_1" material="Link3" mass="0.019" />
+            <geom class="envelope" name="Link3_2" mesh="Link3_2" material="Link3" mass="0.019" />
+            <geom class="envelope" name="Link3_3" mesh="Link3_3" material="Link3" mass="0.02" />
+            <geom class="envelope" name="Link3_4" mesh="Link3_4" material="Link3" mass="0.02" />
+            <geom class="envelope" name="Link3_5" mesh="Link3_5" material="Link3" mass="0.02" />
+            <geom class="envelope" name="Link3_6" mesh="Link3_6" material="Link3" mass="0.02" />
+            <geom class="envelope" name="Link3_7" mesh="Link3_7" material="Link3" mass="0.025" />
+            <geom class="envelope" name="Link3_8" mesh="Link3_8" material="Link3" mass="0.055" />
             <body name="Link4" pos="0.2137327582 -0.03474076281 -0.01826858376" gravcomp="1">
               <joint name="J4" type="hinge" axis="-0.06848925353 -0.9959570229 0.05812771093" range="-3.14159265 3.14159265" armature="0.0015" />
-              <geom class="envelope" name="Link4_0" mesh="Link4_0" material="Link4" mass="0.000224124342849" />
-              <geom class="envelope" name="Link4_1" mesh="Link4_1" material="Link4" mass="0.000224354109952" />
-              <geom class="envelope" name="Link4_2" mesh="Link4_2" material="Link4" mass="0.0345515215472" />
+              <geom class="envelope" name="Link4_0" mesh="Link4_0" material="Link4" mass="0.002" />
+              <geom class="envelope" name="Link4_1" mesh="Link4_1" material="Link4" mass="0.002" />
+              <geom class="envelope" name="Link4_2" mesh="Link4_2" material="Link4" mass="0.031" />
               <body name="Link5" pos="0.05213176325 0.01470637745 -0.02034512738" gravcomp="1">
                 <joint name="J5" type="hinge" axis="0.003987866395 0.0579907553 0.9983091551" range="-3.14159265 3.14159265" armature="0.001" />
-                <geom class="envelope" name="Link5_0" mesh="Link5_0" material="Link5" mass="0.0306197339985" />
-                <geom class="envelope" name="Link5_1" mesh="Link5_1" material="Link5" mass="0.0596949391461" />
-                <geom class="envelope" name="Link5_2" mesh="Link5_2" material="Link5" mass="0.0298426641448" />
-                <geom class="envelope" name="Link5_3" mesh="Link5_3" material="Link5" mass="0.0298426627106" />
+                <geom class="envelope" name="Link5_0" mesh="Link5_0" material="Link5" mass="0.019" />
+                <geom class="envelope" name="Link5_1" mesh="Link5_1" material="Link5" mass="0.026" />
+                <geom class="envelope" name="Link5_2" mesh="Link5_2" material="Link5" mass="0.055" />
+                <geom class="envelope" name="Link5_3" mesh="Link5_3" material="Link5" mass="0.055" />
                 <body name="gripper_fixed" pos="0.08099623844 -0.004477422288 0.01871829666" gravcomp="1">
                   <joint name="J6" type="hinge" axis="-0.9976438839 0.06860525437 1.157086957e-15" range="-3.14159265 3.14159265" armature="0.0005" />
-                  <geom class="envelope" name="gripper_fixed_0" mesh="gripper_fixed_0" material="gripper_fixed" mass="0.0607178308303" />
-                  <geom class="envelope" name="gripper_fixed_1" mesh="gripper_fixed_1" material="gripper_fixed" mass="0.0258912790762" />
-                  <geom class="envelope" name="gripper_fixed_2" mesh="gripper_fixed_2" material="gripper_fixed" mass="0.0233908900936" />
+                  <geom class="envelope" name="gripper_fixed_0" mesh="gripper_fixed_0" material="gripper_fixed" mass="0.032" />
+                  <geom class="envelope" name="gripper_fixed_1" mesh="gripper_fixed_1" material="gripper_fixed" mass="0.013" />
+                  <geom class="envelope" name="gripper_fixed_2" mesh="gripper_fixed_2" material="gripper_fixed" mass="0.055" />
                   <body name="gripper_moving" pos="0.03190459722 -0.001028692509 0.0199661831" gravcomp="1">
                     <joint name="grip" type="hinge" axis="-0.06848925353 -0.9959570229 0.05812771093" range="0 1.0471975511965976" armature="0.0002" />
-                    <geom class="envelope" name="gripper_moving_0" mesh="gripper_moving_0" material="gripper_moving" mass="0.00138721308962" />
-                    <geom class="envelope" name="gripper_moving_1" mesh="gripper_moving_1" material="gripper_moving" mass="0.00171415823748" />
-                    <geom class="envelope" name="gripper_moving_2" mesh="gripper_moving_2" material="gripper_moving" mass="0.0148986286729" />
+                    <geom class="envelope" name="gripper_moving_0" mesh="gripper_moving_0" material="gripper_moving" mass="0.003" />
+                    <geom class="envelope" name="gripper_moving_1" mesh="gripper_moving_1" material="gripper_moving" mass="0.003" />
+                    <geom class="envelope" name="gripper_moving_2" mesh="gripper_moving_2" material="gripper_moving" mass="0.014" />
                   </body>
                 </body>
               </body>
