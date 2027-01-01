@@ -14,8 +14,20 @@ from simulate import ROOT, load
 from twin.calibration import JOINTS, NAMES, limits_from_snapshot
 
 COLUMNS = NAMES
-# The optional RAW reader also works from a sibling Arm-Sim-worktrees checkout.
-ARM = (ROOT.parent.parent if ROOT.parent.name == 'Arm-Sim-worktrees' else ROOT.parent) / 'Arm'
+
+
+def core_directory(root):
+    parent = root.parent
+    if parent.name == 'Arm-Sim-worktrees':
+        parent = parent.parent
+    core = parent / 'Arm-Core'
+    legacy = parent / 'Arm'
+    if not core.exists() and (legacy / 'train/convert/align.py').is_file():
+        return legacy
+    return core
+
+
+ARM = core_directory(ROOT)
 DEFAULT_DATA = ARM / 'dataset' / 'raw'
 
 

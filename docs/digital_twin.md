@@ -122,7 +122,7 @@ RAW v2 以 50 Hz 记录控制边界的状态、速度和即将执行的目标。
 仅在需要用 Arm 的转换器回读时，指定已有的 Arm 根目录及其训练环境。下面从 Arm-Sim 根目录执行，只导出位置和速度，Arm 的标准训练入口会排除这些测试来源。
 
 ```powershell
-$arm = (Resolve-Path ../Arm).Path  # 按实际路径调整
+$arm = (Resolve-Path ../Arm-Core).Path  # 按实际路径调整
 $py = Join-Path $arm 'train/.venv/Scripts/python.exe'
 $oldPath = $env:PYTHONPATH
 try {
