@@ -167,4 +167,5 @@ LeRobot 转换器使用下一拍指令，25 Hz 下为 40 ms 之后的目标。�
 - 上述转换和完整回读命令通过，3 条、798 行。动作延迟 40 ms，动作窗口、统计量通过。配对查看器首中尾抽帧通过，`load_training_dataset` 拒绝纯测试集。使用 `train.evaluation plan --test-only --horizon 16` 与 `score --baseline hold --baseline trend`，首步 MAE 分别为 0.015863 和 0.011703 rad。
 - 在 Arm-Sim 的 `.venv` 中执行 `python -B -m unittest discover -s twin/tests -v`（28 项）、`python -B -m unittest discover -s tools -p test_replay.py -v`（3 项），均通过。覆盖隔离启动、回放限位、导出失败清理、双摄时序、相机质量与碰撞、逐物理步支撑、空抓和提前掉落。`python -B simulate.py --check` 完成 22,000 步，无警告。
 - 上文 STEP 命令通过，独立件 17 个实体、两个装配件各 21 个实体。回读核对基准件中央孔和四处外围开槽。另用 Open CASCADE 对回读件做包围盒筛选和两两实体求交，未发现正体积重叠。种子 0 抓放中，腕部底板与活动爪凸包最小间距约 0.7 mm，仅供仿真检查。
+- 对 `twin.raw` 启用弃用警告检查，`python -B -W error::DeprecationWarning:twin.raw -m unittest discover -s twin/tests -v` 通过。PyAV 视频尺寸从 `stream.cctx` 读取。
 - `uv pip check --python .venv/Scripts/python.exe --offline`、`ruff check --no-cache twin replay.py` 和 `git diff --cached --check` 通过。未连接实机，未测试异地设备或远端 CI。

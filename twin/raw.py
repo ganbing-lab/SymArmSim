@@ -52,7 +52,7 @@ def _verify_video(directory, name, count):
     lens = LENSES[name]
     with av.open(str(directory / f"{name}.mp4")) as video:
         stream = video.streams.video[0]
-        if ((stream.width, stream.height) != (lens.width, lens.height)
+        if ((stream.cctx.width, stream.cctx.height) != (lens.width, lens.height)
                 or stream.frames != count or stream.average_rate != FPS):
             raise ValueError(f"{name} video dimensions, rate or frame count mismatch")
         # The encoder may reorder frames. Match presentation timestamps, not packet order.
