@@ -1,0 +1,15 @@
+{
+  "executor_servos": {
+    "ids": [1, 2, 3, 4, 5, 6, 7],
+    "joint_names": ["j1", "j2", "j3", "j4", "j5", "j6", "gripper"]
+  },
+  "servo_calibration": {
+    "1": {"zero_pos": 2047, "range_enc": 4095, "range_rad": 1.5708, "min_enc": 0, "max_enc": 4095, "reverse": false},
+    "2": {"zero_pos": 2047, "range_enc": 4095, "range_rad": 1.5708, "min_enc": 0, "max_enc": 4095, "reverse": true},
+    "3": {"zero_pos": 2047, "range_enc": 2048, "range_rad": 3.1416, "min_enc": 1023, "max_enc": 3071, "reverse": false},
+    "4": {"zero_pos": 2047, "range_enc": 2048, "range_rad": 3.1416, "min_enc": 1023, "max_enc": 3071, "reverse": false},
+    "5": {"zero_pos": 2047, "range_enc": 2048, "range_rad": 3.1416, "min_enc": 1023, "max_enc": 3071, "reverse": false},
+    "6": {"zero_pos": 2047, "range_enc": 2048, "range_rad": 3.1416, "min_enc": 1023, "max_enc": 3071, "reverse": false},
+    "7": {"zero_pos": 2047, "range_enc": 2048, "range_rad": 3.1416, "min_enc": 2047, "max_enc": 2683, "reverse": false}
+  }
+}

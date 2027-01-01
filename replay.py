@@ -11,11 +11,12 @@ import mujoco as mj
 import numpy as np
 
 from simulate import ROOT, load
+from twin.calibration import JOINTS, NAMES, limits_from_snapshot
 
-ARM = ROOT.parent / 'Arm'
+COLUMNS = NAMES
+# The optional RAW reader also works from a sibling Arm-Sim-worktrees checkout.
+ARM = (ROOT.parent.parent if ROOT.parent.name == 'Arm-Sim-worktrees' else ROOT.parent) / 'Arm'
 DEFAULT_DATA = ARM / 'dataset' / 'raw'
-COLUMNS = ['j1', 'j2', 'j3', 'j4', 'j5', 'j6', 'gripper']
-JOINTS = ['J1', 'J2', 'J3', 'J4', 'J5', 'J6', 'grip']
 
 
 def read_json(path):
@@ -33,24 +34,6 @@ def recordings(folder):
                 yield path.parent
         except (OSError, ValueError) as exc:
             print(f'Skipping {path.parent.name}: {exc}', file=sys.stderr)
-
-
-def limits_from_snapshot(config):
-    servos = config['executor_servos']
-    if servos['joint_names'] != COLUMNS or len(servos['ids']) != 7 or len(set(servos['ids'])) != 7:
-        raise ValueError('Expected executor columns j1..j6, gripper in this order')
-    limits = []
-    for sid in servos['ids']:
-        cal = config['servo_calibration'][str(sid)]
-        scale = cal['range_rad'] / cal['range_enc']
-        if cal.get('reverse'):
-            scale = -scale
-        # Only reverse the encoder endpoints. State and action are already logical radians.
-        limits.append(sorted((cal[key]-cal['zero_pos'])*scale for key in ('min_enc','max_enc')))
-    bounds = np.array(limits)
-    if not np.isfinite(bounds).all() or np.any(bounds[:,0] >= bounds[:,1]):
-        raise ValueError('Invalid recorded joint limits')
-    return bounds
 
 
 @dataclass
