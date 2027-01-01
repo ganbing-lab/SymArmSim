@@ -16,10 +16,29 @@ from twin.calibration import JOINTS, NAMES, limits_from_snapshot
 COLUMNS = NAMES
 
 
+def _workspace(checkout):
+    # A linked checkout points to its administrative directory. Git resolves
+    # gitdir relative to the checkout and commondir relative to gitdir.
+    link = checkout / '.git'
+    if link.is_file():
+        try:
+            record = link.read_text(encoding='utf-8').strip()
+            if record.startswith('gitdir: '):
+                admin = checkout / record[len('gitdir: '):]
+                common = (admin / 'commondir').read_text(encoding='utf-8').strip()
+                git = (admin / common).resolve()
+                if git.name == '.git' and git.is_dir():
+                    return git.parent.parent
+        except (OSError, ValueError, RuntimeError):
+            pass
+    return checkout.parent
+
+
 def core_directory(root):
-    parent = root.parent
-    if parent.name == 'Arm-Sim-worktrees':
-        parent = parent.parent
+    sibling = root.parent / 'Arm-Core'
+    if sibling.is_dir():
+        return sibling
+    parent = _workspace(root)
     core = parent / 'Arm-Core'
     legacy = parent / 'Arm'
     if not core.exists() and (legacy / 'train/convert/align.py').is_file():
